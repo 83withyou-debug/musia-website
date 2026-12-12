@@ -46,7 +46,7 @@ export const site = {
    * false 인 기능은 화면에서 "연동 전"임을 명확히 표시합니다.
    */
   integrations: {
-    orderApi: false, // 주문 데이터 저장 (백엔드 / Google Sheets / Airtable 등)
+    orderApi: true, // 주문 데이터 저장 (백엔드 / Google Sheets / Airtable 등)
     payment: false, // 결제 (토스페이먼츠, 포트원 등)
     contactForm: false, // 문의 폼 전송 (이메일 발송 API 등)
     fileUpload: false, // 참고 음원/이미지 첨부
@@ -54,7 +54,7 @@ export const site = {
   },
 
   /** 주문 API 주소 — orderApi 를 true 로 바꿀 때 함께 입력 */
-  orderApiEndpoint: '',
+  orderApiEndpoint: 'https://script.google.com/macros/s/AKfycbwjUl32KQHd-0YmjCwmkUH5uveozZ1S3UcHGP-PUPAho90KoBwln3nWb3_hMR7zfaSaIA/exec',
 
   /**
    * 개발·준비 단계 표시. true 이면 '연동 필요', '운영자 확인 필요' 같은
