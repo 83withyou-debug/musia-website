@@ -1,6 +1,6 @@
 # MUSIA 홈페이지 인수인계서
 
-최종 정리: 2026-11-26 · 다음 단계: **Vercel 배포**
+최종 정리: 2026-12-12 · **Vercel 배포 완료** → https://musia-website.vercel.app
 
 ---
 
@@ -15,9 +15,12 @@
 | 문의 창구 | ✅ 인스타그램 DM만 (@musiaofficialpro) |
 | 주문 접수 | ⚠️ 자동 접수 미연결 — 고객이 주문서 복사 후 DM 전송 |
 | 결제 | ⚠️ 미연결 |
-| Vercel 배포 | ⏳ 다음 작업 |
+| Vercel 배포 | ✅ https://musia-website.vercel.app (GitHub `main`에 올리면 자동 재배포) |
 
 ## 2. 결과물 위치
+
+- **실제 사이트:** https://musia-website.vercel.app
+- **GitHub 저장소:** https://github.com/83withyou-debug/musia-website (Vercel 프로젝트 `musia-website`, 팀 meme)
 
 - **소스 코드:** `musia-website.zip` (이 채팅에서 받은 최신본) — 압축 풀면 `musia/` 폴더
 - **최신 미리보기 (비공개):** https://claude.ai/artifact/JCeBotaQ5Vdr93kvJc2zkU
@@ -88,7 +91,7 @@ npx vercel --prod  # 실제 배포
 
 ## 7. 남은 작업 (우선순위)
 
-1. **Vercel 배포** ← 다음 창
+1. ~~Vercel 배포~~ ✅ 완료 (안내 배지 `showDevNotices: false` 적용됨)
 2. **주문 자동 접수** — 구글 시트 연동 추천(서버 없이 가능). `site.ts`의 `integrations.orderApi`, `orderApiEndpoint` + `src/lib/order.ts`의 `submitOrder`
 3. 인스타 프로필 시안 선택 (A·B·C)
 4. 인스타 피드 이미지 나머지 4장 (제작 과정 · 가격 · 샘플 곡 · 주문 안내) — 또는 GPT 프롬프트 12장 세트 사용
@@ -99,5 +102,5 @@ npx vercel --prod  # 실제 배포
 
 ```
 MUSIA 홈페이지 이어서 작업할게. 프로젝트 문서 'MUSIA-인수인계서'를 먼저 읽어 줘.
-첨부한 musia-website.zip이 최신 소스야. 오늘은 Vercel 배포를 할 거야.
+첨부한 musia-website.zip이 최신 소스야. 사이트는 https://musia-website.vercel.app 에 배포되어 있어.
 ```
