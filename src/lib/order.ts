@@ -138,25 +138,39 @@ export type SubmitResult =
   | { status: 'error'; message: string };
 
 /**
- * 주문 데이터 전송.
- * site.integrations.orderApi 가 false 이면 어떤 데이터도 전송·저장하지 않고
- * 'not_connected' 를 돌려줍니다. (주문 완료로 표시하지 않음)
+ * 주문 데이터 전송 — Google Apps Script 웹 앱(구글 스프레드시트)으로 보냅니다.
+ * site.integrations.orderApi 가 false 이거나 주소가 비어 있으면 어떤 데이터도
+ * 전송·저장하지 않고 'not_connected' 를 돌려줍니다. (주문 완료로 표시하지 않음)
  *
- * [연동 필요] 백엔드 연결 시 아래 fetch 의 요청/응답 형식을 실제 API 에 맞추세요.
+ * Content-Type 을 text/plain 으로 보내는 이유: Apps Script 는 CORS 사전 요청(OPTIONS)을
+ * 처리하지 못하므로, 사전 요청이 생기지 않는 단순 요청으로 보내야 합니다.
+ * 받는 쪽 스크립트: docs/google-apps-script.gs
  */
 export async function submitOrder(f: OrderForm): Promise<SubmitResult> {
   if (!site.integrations.orderApi || !hasValue(site.orderApiEndpoint)) {
     return { status: 'not_connected' };
   }
+  const p = findProduct(f.productId);
+  const payload = {
+    ...f,
+    productName: p ? p.name : '',
+    productPrice: p ? `${formatPrice(p.price)}${p.priceFrom ? '부터' : ''}` : '',
+    customerTypeLabel: f.customerType === 'personal' ? '개인' : '기업',
+    lyricsLabel: labelOf(lyricsOptions, f.lyrics),
+    commercialLabel: labelOf(commercialOptions, f.commercial),
+    submittedAt: new Date().toISOString(),
+    website: '', // 스팸 방지용 빈 칸 (봇이 채우면 서버에서 무시)
+  };
   try {
     const res = await fetch(site.orderApiEndpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...f, submittedAt: new Date().toISOString() }),
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
     });
     if (!res.ok) return { status: 'error', message: `서버 응답 오류 (${res.status})` };
-    const data = (await res.json()) as { orderId?: string };
-    if (!data.orderId) return { status: 'error', message: '주문 번호를 받지 못했습니다.' };
+    const data = (await res.json()) as { ok?: boolean; orderId?: string; error?: string };
+    if (!data.ok || !data.orderId) return { status: 'error', message: data.error || '주문 번호를 받지 못했습니다.' };
     return { status: 'success', orderId: data.orderId };
   } catch {
     return { status: 'error', message: '네트워크 오류로 전송하지 못했습니다.' };

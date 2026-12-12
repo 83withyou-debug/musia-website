@@ -8,7 +8,7 @@
 
 | # | 항목 | 현재 상태 | 해야 할 일 | 수정 위치 |
 |---|------|----------|-----------|-----------|
-| 1 | **주문 데이터 저장** | 제출해도 저장·전송 안 됨. "아직 접수되지 않았습니다" 화면 + 주문서 복사 제공 | 백엔드 API 또는 노코드(Google Sheets+Apps Script, Airtable, Supabase, Formspree 등) 준비 → POST 받아 `{ orderId }` 반환 | `site.ts` → `integrations.orderApi = true`, `orderApiEndpoint` / `src/lib/order.ts` → `submitOrder` |
+| 1 | **주문 데이터 저장** | 🧩 구글 스프레드시트 연결 코드 준비됨 — 웹 앱 URL만 넣으면 작동 | `docs/주문-스프레드시트-연결.md` 순서대로 Apps Script 배포 → URL 입력 | `site.ts` → `integrations.orderApi = true`, `orderApiEndpoint` |
 | 2 | **주문 알림** | 없음 | 주문 접수 시 운영자에게 이메일/카카오 알림톡/슬랙 발송 (백엔드에서 처리) | 백엔드 |
 | 3 | **결제** | "결제 연동 전" 표시만 | PG 가입(토스페이먼츠·포트원·나이스페이 등) → 확인 단계 뒤 결제창 호출 → 결제 승인은 반드시 서버에서 검증 | `src/pages/Order.tsx` 5단계, `site.ts` → `integrations.payment` |
 | 4 | **연락처** | ✅ 인스타그램 DM만 사용 (@musiaofficialpro). 이메일·카카오톡은 운영자 결정으로 미표시 | 필요해지면 값만 입력하면 자동 표시 | `site.ts` → `contact` |
